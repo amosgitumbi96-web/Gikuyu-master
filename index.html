@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Gĩkũyũ Master – learn to speak, understand and pronounce Kikuyu (Gĩkũyũ). Greetings, pronunciation audio, quizzes, flashcards and dictionary.">
+<title>Gĩkũyũ Master – Learn Kikuyu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#14532d; --green2:#1b6b3a; --brown:#6d4c41; --cream:#faf5e9;
+  --gold:#c9962e; --gold2:#e0b64f; --ink:#22301f; --muted:#6b7264;
+  --line:#e7dfc9; --card:#ffffff; --bg:#f6f1e3; --good:#1b6b3a; --bad:#b3261e;
+  --shadow:0 2px 10px rgba(34,48,31,.08);
+}
+[data-theme="dark"]{
+  --ink:#f1ecd9; --muted:#a8b09a; --line:#33402c; --card:#1d241a; --bg:#12160f;
+  --cream:#1d241a; --shadow:0 2px 10px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:'Sora','Inter',sans-serif; line-height:1.25;}
+button{font-family:inherit; cursor:pointer; border:none; background:none; color:inherit;}
+input,select{font-family:inherit; font-size:1rem;}
+.appbar{
+  background:linear-gradient(135deg,var(--green) 0%,var(--green2) 70%,var(--brown) 130%);
+  color:#fff; padding:14px 16px 12px;
+  border-bottom:4px solid var(--gold);
+  background-image:linear-gradient(135deg,var(--green) 0%,var(--green2) 70%,var(--brown) 130%),
+    repeating-linear-gradient(90deg,var(--gold) 0 12px,transparent 12px 24px);
+  background-blend-mode:normal;
+}
+.appbar-inner{max-width:760px; margin:0 auto; display:flex; align-items:center; gap:12px;}
+.logo{
+  width:46px; height:46px; flex:0 0 46px; border-radius:14px;
+  background:var(--gold); color:var(--green);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Sora',sans-serif; font-weight:800; font-size:1.05rem;
+}
+.brand h1{font-size:1.25rem; font-weight:800; letter-spacing:.2px;}
+.brand p{font-size:.78rem; opacity:.85;}
+.appbar .spacer{flex:1;}
+.icon-btn{
+  width:42px; height:42px; border-radius:12px; font-size:1.2rem;
+  display:inline-flex; align-items:center; justify-content:center;
+  background:rgba(255,255,255,.14); color:inherit;
+}
+.icon-btn:hover{background:rgba(255,255,255,.25);}
+.tabs-wrap{
+  position:sticky; top:0; z-index:20; background:var(--bg);
+  border-bottom:1px solid var(--line);
+}
+.tabs{
+  max-width:760px; margin:0 auto; display:flex; gap:6px;
+  overflow-x:auto; padding:8px 10px; scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{
+  flex:0 0 auto; padding:9px 14px; border-radius:999px; font-size:.85rem; font-weight:600;
+  color:var(--muted); border:1px solid var(--line); background:var(--card); white-space:nowrap;
+}
+.tab.active{background:var(--green); color:#fff; border-color:var(--green);}
+.speech-bar{
+  max-width:760px; margin:0 auto; padding:0 12px 8px;
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+}
+.speech-bar .lbl{font-size:.75rem; color:var(--muted); font-weight:600;}
+.speed-btn{
+  padding:4px 12px; border-radius:999px; font-size:.78rem; font-weight:700;
+  border:1px solid var(--line); background:var(--card); color:var(--muted);
+}
+.speed-btn.active{background:var(--gold); border-color:var(--gold); color:#22301f;}
+.voice-note{font-size:.7rem; color:var(--muted); flex-basis:100%;}
+main{max-width:760px; margin:0 auto; padding:16px 12px 60px;}
+.view{display:none;}
+.view.active{display:block;}
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:18px;
+  padding:16px; margin-bottom:14px; box-shadow:var(--shadow);
+}
+.card h2{font-size:1.15rem; margin-bottom:6px;}
+.card h3{font-size:1rem;}
+.muted{color:var(--muted); font-size:.85rem;}
+.hero{
+  background:linear-gradient(135deg,var(--green),var(--green2)); color:#fff;
+  border:none;
+}
+.hero h2{font-size:1.4rem;}
+.hero .muted{color:rgba(255,255,255,.85);}
+.stats{display:flex; gap:10px; margin:14px 0;}
+.stat{
+  flex:1; text-align:center; background:rgba(255,255,255,.12);
+  border-radius:14px; padding:10px 6px;
+}
+.stat .num{font-family:'Sora',sans-serif; font-size:1.35rem; font-weight:800;}
+.stat .cap{font-size:.7rem; opacity:.85; text-transform:uppercase; letter-spacing:.5px;}
+.progress{height:12px; border-radius:999px; background:var(--line); overflow:hidden; margin:8px 0 4px;}
+.progress > div{height:100%; background:linear-gradient(90deg,var(--gold),var(--gold2)); border-radius:999px; transition:width .4s;}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:12px 18px; border-radius:14px; font-weight:700; font-size:.95rem;
+  background:var(--green); color:#fff; min-height:46px;
+}
+.btn:hover{background:var(--green2);}
+.btn.gold{background:var(--gold); color:#22301f;}
+.btn.gold:hover{background:var(--gold2);}
+.btn.ghost{background:var(--card); color:var(--ink); border:1px solid var(--line);}
+.btn.small{padding:8px 12px; min-height:38px; font-size:.85rem; border-radius:11px;}
+.btn-row{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;}
+.word-card h3{font-size:1.3rem; color:var(--green);}
+[data-theme="dark"] .word-card h3{color:var(--gold2);}
+.word-top{display:flex; justify-content:space-between; align-items:flex-start; gap:8px;}
+.ipa{font-size:.82rem; color:var(--muted); font-style:italic;}
+.phon{font-size:.9rem; margin:8px 0; color:var(--brown); font-weight:600;}
+[data-theme="dark"] .phon{color:var(--gold2);}
+.fav-btn{color:var(--muted); font-size:1.3rem; width:40px; height:40px; border-radius:12px; flex:0 0 40px;}
+.fav-btn.active{color:#d6336c;}
+table.tri{width:100%; border-collapse:collapse; margin:10px 0; font-size:.88rem;}
+table.tri th{
+  text-align:left; font-size:.7rem; text-transform:uppercase; letter-spacing:.5px;
+  color:var(--muted); border-bottom:2px solid var(--line); padding:4px 6px 4px 0;
+}
+table.tri td{padding:6px 6px 6px 0; vertical-align:top; border-bottom:1px solid var(--line);}
+table.tri td:first-child{font-weight:700;}
+.level-card{display:flex; gap:12px; align-items:center;}
+.level-badge{
+  width:52px; height:52px; flex:0 0 52px; border-radius:16px; display:flex;
+  align-items:center; justify-content:center; font-family:'Sora',sans-serif;
+  font-weight:800; font-size:1.2rem; background:var(--cream); color:var(--green);
+  border:1px solid var(--line);
+}
+.level-card.done .level-badge{background:var(--green); color:#fff;}
+.level-card.soon{opacity:.55;}
+.sentence{padding:12px 0; border-bottom:1px dashed var(--line);}
+.sentence:last-child{border-bottom:none;}
+.sentence .ki{font-weight:700; font-size:1.05rem;}
+.sentence .sw{color:var(--muted); font-size:.88rem;}
+.sentence .en{font-size:.88rem; font-style:italic;}
+.dlg-line{padding:10px 0; border-bottom:1px dashed var(--line);}
+.dlg-line:last-child{border-bottom:none;}
+.dlg-line .who{font-weight:800; color:var(--gold); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;}
+.quiz-opt{
+  display:block; width:100%; text-align:left; padding:13px 14px; margin:8px 0;
+  border:1px solid var(--line); border-radius:13px; background:var(--card);
+  font-size:.95rem; font-weight:600; min-height:48px;
+}
+.quiz-opt.correct{background:#e6f4ea; border-color:var(--good); color:var(--good);}
+.quiz-opt.wrong{background:#fdecea; border-color:var(--bad); color:var(--bad);}
+[data-theme="dark"] .quiz-opt.correct{background:#14301d;}
+[data-theme="dark"] .quiz-opt.wrong{background:#3a1512;}
+.quiz-opt:disabled{cursor:default;}
+.feedback{font-weight:700; margin-top:8px; font-size:.9rem;}
+.feedback.good{color:var(--good);} .feedback.bad{color:var(--bad);}
+.flashcard{
+  perspective:1000px; cursor:pointer; min-height:230px; margin-bottom:14px;
+}
+.flashcard-inner{position:relative; width:100%; min-height:230px;}
+.flash-face{
+  position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+  background:var(--card); border:1px solid var(--line); border-radius:18px;
+  padding:20px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; gap:8px; box-shadow:var(--shadow);
+}
+.flash-back{transform:rotateY(180deg);}
+.flashcard.flipped .flash-front{transform:rotateY(180deg);}
+.flashcard.flipped .flash-back{transform:rotateY(0deg);}
+.flash-face{transition:transform .5s;}
+.flash-front{transform:rotateY(0deg);}
+.flash-word{font-family:'Sora',sans-serif; font-size:1.8rem; font-weight:800; color:var(--green);}
+[data-theme="dark"] .flash-word{color:var(--gold2);}
+.search-input{
+  width:100%; padding:14px 16px; border-radius:14px; border:1px solid var(--line);
+  background:var(--card); color:var(--ink); margin-bottom:14px;
+}
+.chip{
+  display:inline-block; padding:6px 12px; border-radius:999px; font-size:.8rem; font-weight:600;
+  background:var(--cream); border:1px solid var(--line); margin:3px 3px 3px 0;
+}
+.sound-row{display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-bottom:1px dashed var(--line);}
+.sound-row:last-child{border-bottom:none;}
+.sound-row .sym{font-family:'Sora',sans-serif; font-weight:800; font-size:1.15rem; min-width:52px; color:var(--green);}
+[data-theme="dark"] .sound-row .sym{color:var(--gold2);}
+.sound-row .desc{font-size:.88rem;}
+.record-out{font-size:.85rem; margin-top:8px; padding:8px 10px; border-radius:10px; background:var(--cream); display:none;}
+.record-out.show{display:block;}
+#toast{
+  position:fixed; left:50%; bottom:24px; transform:translateX(-50%);
+  background:var(--ink); color:var(--bg); padding:10px 18px; border-radius:999px;
+  font-size:.85rem; font-weight:600; opacity:0; pointer-events:none; transition:opacity .3s; z-index:50;
+}
+#toast.show{opacity:1;}
+footer{max-width:760px; margin:0 auto; padding:0 16px 30px; color:var(--muted); font-size:.75rem; text-align:center;}
+@media(min-width:600px){
+  .brand h1{font-size:1.45rem;}
+  main{padding:20px 16px 60px;}
+}
+</style>
+</head>
+<body>
+<header class="appbar">
+  <div class="appbar-inner">
+    <div class="logo">GĨ</div>
+    <div class="brand">
+      <h1>Gĩkũyũ Master</h1>
+      <p>Learn Kikuyu · Jifunze Kikuyu</p>
+    </div>
+    <div class="spacer"></div>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Dark mode">🌙</button>
+  </div>
+</header>
+<div class="tabs-wrap">
+  <nav class="tabs" id="tabs" aria-label="Main navigation">
+    <button class="tab active" data-view="dashboard">🏠 Home</button>
+    <button class="tab" data-view="learn">📚 Learn</button>
+    <button class="tab" data-view="flashcards">🃏 Cards</button>
+    <button class="tab" data-view="dictionary">🔍 Dictionary</button>
+    <button class="tab" data-view="phrasebook">💬 Phrases</button>
+    <button class="tab" data-view="pronunciation">🗣️ Sounds</button>
+    <button class="tab" data-view="favourites">❤️ Favourites</button>
+  </nav>
+  <div class="speech-bar">
+    <span class="lbl">🔊 Speed:</span>
+    <button class="speed-btn" data-rate="0.6">0.6× slow</button>
+    <button class="speed-btn active" data-rate="1">1× normal</button>
+    <span class="voice-note">Best with a Swahili (sw-KE) voice – Kikuyu is not yet in browsers. Audio uses your device's voices.</span>
+  </div>
+</div>
+<main id="main">
+  <section id="view-dashboard" class="view active"></section>
+  <section id="view-learn" class="view"></section>
+  <section id="view-lesson" class="view"></section>
+  <section id="view-flashcards" class="view"></section>
+  <section id="view-dictionary" class="view"></section>
+  <section id="view-phrasebook" class="view"></section>
+  <section id="view-pronunciation" class="view"></section>
+  <section id="view-favourites" class="view"></section>
+</main>
+<footer>
+  Gĩkũyũ Master · Made with ❤️ for learners of Kikuyu.<br>
+  Phrase content checked against the Wikivoyage Kikuyu phrasebook; sounds follow the standard Kikuyu vowel and consonant chart.
+</footer>
+<div id="toast" role="status"></div>
+<script>
+'use strict';
+
+/* ---------- DATA ---------- */
+/* Phonetic scheme for English speakers: a=ah, e=eh, ĩ=ee, i=ee(long), o=aw, ũ=oh, u=oo.
+   c = sh, th = th as in 'this', ng' = ng as in 'sing', ny = ny as in 'canyon'. */
+const WORDS = [
+  /* Level 1 – Greetings & Basics */
+  {ki:'Wĩmwega', sw:'Habari / Sasa', en:'Hello / Hi', syl:'Wĩ-mwe-ga', ph:'wee-mweh-gah', ipa:'/wi.mwɛ.ɣa/', group:'greetings'},
+  {ki:'Nĩ mwega', sw:'Nzuri / Sawa', en:"I'm fine / I'm well", syl:'Nĩ-mwe-ga', ph:'nee mweh-gah', ipa:'/ni.mwɛ.ɣa/', group:'greetings'},
+  {ki:'Ũhoro waku?', sw:'Habari yako?', en:'How are you?', syl:'Ũ-ho-ro-wa-ku', ph:'oh-hoh-roh wah-koo', ipa:'/o.ɣo.ɾo.wa.ku/', group:'greetings'},
+  {ki:'Ngeithi cia rũcinĩ', sw:'Asubuhi njema', en:'Good morning', syl:'Nge-i-thi-cia-rũ-ci-nĩ', ph:'nge-ee-thee shah roh-shee-nee', ipa:'/nge.i.tʰi.ʃa.ro.ʃi.ni/', group:'greetings'},
+  {ki:'Ngeithi cia mũthenya', sw:'Mchana mwema', en:'Good afternoon', syl:'Nge-i-thi-cia-mũ-the-nya', ph:'nge-ee-thee shah moh-theh-nyah', ipa:'/nge.i.tʰi.ʃa.mo.tʰɛ.ɲa/', group:'greetings'},
+  {ki:'Ngeithi cia hwainĩ', sw:'Jioni nzuri', en:'Good evening', syl:'Nge-i-thi-cia-hw-a-i-nĩ', ph:'nge-ee-thee shah fhah-ee-nee', ipa:'/nge.i.tʰi.ʃa.fwa.i.ni/', group:'greetings'},
+  {ki:'Koma wega', sw:'Usiku mwema', en:'Good night', syl:'Ko-ma-we-ga', ph:'koh-mah weh-gah', ipa:'/kɔ.mɑ.wɛ.ɣa/', group:'greetings'},
+  {ki:'Tigwoi na wega', sw:'Kwenda salama / Pa pa', en:'Goodbye', syl:'Tig-wo-i-na-we-ga', ph:'teeg-foh-ee nah weh-gah', ipa:'/tʰi.ɣo.i.na.wɛ.ɣa/', group:'greetings'},
+  {ki:'Thengio', sw:'Asante', en:'Thank you', syl:'The-ngi-o', ph:'theh-ngee-aw', ipa:'/ðɛ.ŋi.ɔ/', group:'greetings'},
+  {ki:'Nĩndakũhoya', sw:'Tafadhali', en:'Please', syl:'Nĩn-da-kũ-ho-ya', ph:'nee-nin-dah oh-hoh-yah', ipa:'/ni.nɑ.ko.ɣo.ja/', group:'greetings'},
+  {ki:'Ĩĩ', sw:'Ndiyo', en:'Yes', syl:'Ĩ-ĩ', ph:'ee-ee', ipa:'/i.i/', group:'greetings'},
+  {ki:'Aca', sw:'Hapana', en:'No', syl:'A-ca', ph:'ah-shah', ipa:'/a.ʃa/', group:'greetings'},
+  {ki:'Tareke', sw:'Samahani', en:'Excuse me', syl:'Ta-re-ke', ph:'tah-reh-keh', ipa:'/tʰa.ɾɛ.kɛ/', group:'greetings'},
+  {ki:'Wĩtagwo atĩa?', sw:'Unaitwa nani?', en:'What is your name?', syl:'Wĩ-tag-wo-a-tî-a', ph:'wee-tah-gwo ah-tee-ah', ipa:'/wi.tɑ.ɣo.a.ti.a/', group:'greetings'},
+  {ki:'Njĩtagwo...', sw:'Mimi niitwa...', en:'My name is...', syl:'Njĩ-tag-wo', ph:'njee-tah-gwo', ipa:'/ɲi.tɑ.ɣo/', group:'greetings'},
+  /* Useful everyday phrases */
+  {ki:'Nĩngwenda...', sw:'Ninataka...', en:'I want...', syl:'Nĩng-wen-da', ph:'neeng-wen-dah', ipa:'/niŋ.wɛ.nɑ/', group:'phrases'},
+  {ki:'Nĩndenda...', sw:'Napenda...', en:'I like...', syl:'Nĩn-den-de', ph:'neen-neh-deh', ipa:'/ni.ⁿdɛ.nɛ/', group:'phrases'},
+  {ki:'Nĩndacoka', sw:'Nimechoka', en:"I'm tired", syl:'Nĩ-n-da-co-ka', ph:'nee-nin-dah-shaw-kah', ipa:'/ni.nɑ.ʃɔ.kɑ/', group:'phrases'},
+  {ki:'Horera', sw:'Samahani', en:'Sorry', syl:'Ho-re-ra', ph:'hoh-reh-rah', ipa:'/hɔ.ɾɛ.ɾa/', group:'phrases'},
+  {ki:'Nĩwega gũkuona', sw:'Nimependa kukutana', en:'Pleased to meet you', syl:'Nĩ-we-ga-gũ-ku-o-na', ph:'nee-weh-gah goh-koo-aw-nah', ipa:'/ni.wɛ.ɣa.ɣo.ku.ɔ.na/', group:'phrases'},
+  {ki:'Thikũ njega', sw:'Siku njema', en:'Have a nice day', syl:'Thi-kũ-nje-ga', ph:'thee-koh-nyeh-gah', ipa:'/tʰi.ko.ɲɛ.ɣa/', group:'phrases'},
+  {ki:'Teithia!', sw:'Tafadhali nisaidie', en:'Help!', syl:'Te-i-thi-a', ph:'teh-ee-thee-ah', ipa:'/tʰɛ.i.tʰi.a/', group:'phrases'},
+  {ki:'Nĩwaragia Gĩkũyũ?', sw:'Unajua Kikuyu?', en:'Do you speak Kikuyu?', syl:'Nĩ-wa-ra-gia-Gĩ-kũ-yũ', ph:'nee-wah-rah-ghee-geh-koh-yoh', ipa:'/ni.wa.ɾa.ɣi.a.ɣe.ko.jo/', group:'phrases'},
+  {ki:'Maĩ', sw:'Maji', en:'Water', syl:'Ma-ĩ', ph:'mah-ee', ipa:'/ma.i/', group:'phrases'},
+  {ki:'Nyũmba', sw:'Nyumbani', en:'Home / house', syl:'Nyũm-ba', ph:'nyohm-bah', ipa:'/ɲom.βa/', group:'phrases'},
+  {ki:'Andũ', sw:'Mtu / watu', en:'Person / people', syl:'An-dũ', ph:'ah-noh', ipa:'/a.ⁿdo/', group:'phrases'},
+  /* Numbers */
+  {ki:'Ĩmwe', sw:'Moja', en:'One', syl:'Ĩ-mwe', ph:'ee-mweh', ipa:'/i.mwɛ/', group:'numbers'},
+  {ki:'Igĩrĩ', sw:'Mbili', en:'Two', syl:'I-gĩ-rĩ', ph:'ee-ghee-ree', ipa:'/i.ɣi.ɾi/', group:'numbers'},
+  {ki:'Ithatũ', sw:'Tatu', en:'Three', syl:'I-tha-tũ', ph:'ee-tah-thoh', ipa:'/i.tʰa.tʰo/', group:'numbers'},
+  {ki:'Inya', sw:'Nne', en:'Four', syl:'In-ya', ph:'ee-nyah', ipa:'/i.ɲa/', group:'numbers'},
+  {ki:'Ithano', sw:'Tano', en:'Five', syl:'I-tha-no', ph:'ee-tah-now', ipa:'/i.tʰa.nɔ/', group:'numbers'},
+  {ki:'Ithathatũ', sw:'Sita', en:'Six', syl:'I-tha-tha-tũ', ph:'ee-tah-tah-thoh', ipa:'/i.tʰa.tʰa.tʰo/', group:'numbers'},
+  {ki:'Mũgwanja', sw:'Saba', en:'Seven', syl:'Mũ-gwan-ja', ph:'moh-gwan-nyah', ipa:'/mo.ɣwan.ɲa/', group:'numbers'},
+  {ki:'Inana', sw:'Nane', en:'Eight', syl:'I-na-na', ph:'ee-nah-nah', ipa:'/i.nɑ.nɑ/', group:'numbers'},
+  {ki:'Kenda', sw:'Tisa', en:'Nine', syl:'Ken-da', ph:'keh-n-dah', ipa:'/kɛn.dɑ/', group:'numbers'},
+  {ki:'Ikũmi', sw:'Kumi', en:'Ten', syl:'I-kũ-mi', ph:'ee-koh-mee', ipa:'/i.ko.mi/', group:'numbers'},
+  /* Family & people */
+  {ki:'Maitũ', sw:'Mama', en:'Mother', syl:'Ma-i-tũ', ph:'mah-ee-toh', ipa:'/ma.i.to/', group:'family'},
+  {ki:'Baba', sw:'Baba', en:'Father', syl:'Ba-ba', ph:'bah-bah', ipa:'/ba.βa/', group:'family'},
+  {ki:'Mũrũ', sw:'Mwana wa kiume', en:'Son', syl:'Mũ-rũ', ph:'moh-roh', ipa:'/mo.ɾo/', group:'family'},
+  {ki:'Mũirĩtu', sw:'Msichana', en:'Daughter / girl', syl:'Mũ-i-rĩ-tu', ph:'moh-ee-ree-too', ipa:'/mo.i.ɾi.tu/', group:'family'},
+  {ki:'Mũrata', sw:'Rafiki', en:'Friend', syl:'Mũ-ra-ta', ph:'moh-rah-tah', ipa:'/mo.ɾa.tɑ/', group:'family'}
+];
+const GROUP_TITLES = {greetings:'Greetings & Basics', phrases:'Useful Everyday Phrases', numbers:'Numbers 1–10', family:'Family & People'};
+const LEVEL1 = WORDS.filter(w=>w.group==='greetings');
+
+const SENTENCES = [
+  {ki:'Wĩmwega! Nĩ mwega.', sw:'Habari! Nzuri.', en:"Hello! I'm well.", ph:'wee-mweh-gah! nee mweh-gah.'},
+  {ki:'Wĩtagwo atĩa? Njĩtagwo Amina.', sw:'Unaitwa nani? Mimi niitwa Amina.', en:"What is your name? My name is Amina.", ph:'wee-tah-gwo ah-tee-ah? njee-tah-gwo Ah-mee-nah.'},
+  {ki:'Ũhoro waku? Nĩndacoka.', sw:'Habari yako? Nimechoka.', en:"How are you? I'm tired.", ph:'oh-hoh-roh wah-koo? nee-nin-dah-shaw-kah.'},
+  {ki:'Tareke, ngeithi cia rũcinĩ!', sw:'Samahani, asubuhi njema!', en:'Excuse me, good morning!', ph:'tah-reh-keh, nge-ee-thee shah roh-shee-nee!'},
+  {ki:'Nĩngwenda maĩ.', sw:'Ninataka maji.', en:'I want water.', ph:'neeng-wen-dah mah-ee.'},
+  {ki:'Thengio! Tigwoi na wega.', sw:'Asante! Pa pa!', en:'Thank you! Goodbye!', ph:'theh-ngee-aw! teeg-foh-ee nah weh-gah.'}
+];
+
+const DIALOGUE = [
+  {who:'A', ki:'Wĩmwega! Ũhoro waku?', sw:'Habari! Habari yako?', en:'Hello! How are you?', ph:'wee-mweh-gah! oh-hoh-roh wah-koo?'},
+  {who:'B', ki:'Nĩ mwega. Wĩtagwo atĩa?', sw:'Nzuri. Unaitwa nani?', en:"I'm well. What's your name?", ph:'nee mweh-gah. wee-tah-gwo ah-tee-ah?'},
+  {who:'A', ki:'Njĩtagwo Wanjiku.', sw:'Mimi niitwa Wanjiku.', en:'My name is Wanjiku.', ph:'njee-tah-gwo Wahn-jee-koo.'},
+  {who:'B', ki:'Nĩwega gũkuona! Njĩtagwo Kamau.', sw:'Nimependa kukutana! Mimi niitwa Kamau.', en:'Pleased to meet you! My name is Kamau.', ph:'nee-weh-gah goh-koo-aw-nah! njee-tah-gwo Kah-mah-oo.'},
+  {who:'A', ki:'Nĩndacoka leo.', sw:'Nimechoka leo.', en:"I'm tired today.", ph:'nee-nin-dah-shaw-kah leh-oh.'},
+  {who:'B', ki:'Koma wega! Tigwoi na wega!', sw:'Usiku mwema! Pa pa!', en:'Good night! Goodbye!', ph:'koh-mah weh-gah! teeg-foh-ee nah weh-gah!'}
+];
+
+const QUIZ = [
+  {type:'mcq', q:'What does “Thengio” mean?', options:['Thank you','Goodbye','Sorry','Yes'], answer:'Thank you'},
+  {type:'mcq', q:'What does “Aca” mean?', options:['Yes','No','Please','Hello'], answer:'No'},
+  {type:'fill', q:'Wĩtagwo atĩa? ______ Wanjiku. (My name is…)', options:['Njĩtagwo','Thengio','Aca','Tareke'], answer:'Njĩtagwo'},
+  {type:'listen', speak:'Thengio', q:'Listen and choose the word you hear:', options:['Thengio','Tareke','Koma wega','Ĩĩ'], answer:'Thengio'},
+  {type:'mcq', q:'How do you say “Good night”?', options:['Koma wega','Nĩ mwega','Horera','Ĩĩ'], answer:'Koma wega'},
+  {type:'fill', q:'______ waku? (How are you?)', options:['Ũhoro','Nĩ','Thengio','Aca'], answer:'Ũhoro'},
+  {type:'listen', speak:'Wĩmwega', q:'Listen and choose the word you hear:', options:['Wĩmwega','Njĩtagwo','Aca','Thengio'], answer:'Wĩmwega'},
+  {type:'listen', speak:'Nĩndakũhoya', q:'Listen and choose the phrase you hear:', options:['Nĩndakũhoya','Nĩndacoka','Ngeithi cia rũcinĩ','Tigwoi na wega'], answer:'Nĩndakũhoya'}
+];
+
+const VOWELS = [
+  {sym:'a', hint:'“ah” as in father', ex:'Aca', exPh:'ah-shah'},
+  {sym:'e', hint:'“eh” as in bed', ex:'wega', exPh:'weh-gah'},
+  {sym:'ĩ', hint:'“ee” as in see – pure and short', ex:'Nĩ', exPh:'nee'},
+  {sym:'i', hint:'“ee” as in machine – held a little longer', ex:'thi', exPh:'thee'},
+  {sym:'o', hint:'“aw” as in law', ex:'Thengio', exPh:'theh-ngee-aw'},
+  {sym:'ũ', hint:'“oh” as in go', ex:'mũthenya', exPh:'moh-theh-nyah'},
+  {sym:'u', hint:'“oo” as in moon', ex:'Mũirĩtu', exPh:'moh-ee-ree-too'}
+];
+const CONSONANTS = [
+  {sym:'b', hint:'Between “b” and “v” – lips together, soft', ex:'Baba', exPh:'bah-bah (soft b)'},
+  {sym:'c', hint:'“sh” as in ship – NOT “ch”', ex:'Aca', exPh:'ah-shah'},
+  {sym:'g', hint:'Soft “g”, like Spanish “g” in gato', ex:'Wĩtagwo', exPh:'wee-tah-gwo'},
+  {sym:"ng'", hint:'“ng” as in sing', ex:'Thengio', exPh:'theh-ngee-aw'},
+  {sym:'ng', hint:'“ng” + hard “g” – say “n-g” quickly', ex:'Ngeithi', exPh:'nge-ee-thee'},
+  {sym:'nj', hint:'“n” + “j” as in jam', ex:'Njĩtagwo', exPh:'njee-tah-gwo'},
+  {sym:'ny', hint:'“ny” as in canyon', ex:'mũthenya', exPh:'moh-theh-nyah'},
+  {sym:'th', hint:'“th” as in this (voiced)', ex:'Thengio', exPh:'theh-ngee-aw'},
+  {sym:'r', hint:'Light tap of the tongue, like Spanish “perro”', ex:'Ũhoro', exPh:'oh-hoh-roh'},
+  {sym:'y', hint:'“y” as in yes', ex:'Inya', exPh:'ee-nyah'},
+  {sym:'w', hint:'“w” as in water', ex:'Wĩmwega', exPh:'wee-mweh-gah'},
+  {sym:'mb / nd', hint:'Nasal “m-b” / “n-d” – hum, then release', ex:'Andũ', exPh:'ah-noh'}
+];
+const ALPHABET = ['A','B','C','D','E','G','H','I','Ĩ','K','M','N','Ng','Ng\'','Ny','O','Ũ','R','T','Th','U','W','Y'];
+/* ---------- HELPERS ---------- */
+const $ = (s, root) => (root || document).querySelector(s);
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('gm_' + k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('gm_' + k, JSON.stringify(v)); }catch(e){} }
+};
+const state = {
+  view: 'dashboard',
+  rate: store.get('rate', 1),
+  theme: store.get('theme', 'light'),
+  xp: store.get('xp', 0),
+  favs: new Set(store.get('favs', [])),
+  known: new Set(store.get('known', [])),
+  level1Done: store.get('level1Done', false),
+  deck: [], deckIndex: 0, flipped: false,
+  quiz: null, sayItIndex: 0
+};
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+let toastTimer;
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+function shuffleArr(a){
+  for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
+/* ---------- SPEECH (Web Speech API) ---------- */
+let voices = [];
+function refreshVoices(){ if('speechSynthesis' in window) voices = speechSynthesis.getVoices(); }
+if('speechSynthesis' in window){ refreshVoices(); speechSynthesis.onvoiceschanged = refreshVoices; }
+function pickVoice(){
+  return voices.find(v => v.lang === 'ki-Ke' || v.lang === 'ki') ||
+         voices.find(v => v.lang === 'sw-KE') ||
+         voices.find(v => v.lang && v.lang.toLowerCase().indexOf('sw') === 0) || null;
+}
+function speak(text){
+  if(!('speechSynthesis' in window)){ toast('Sorry, this browser does not support audio.'); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  const v = pickVoice();
+  if(v){ u.voice = v; u.lang = v.lang; } else { u.lang = 'sw-KE'; }
+  u.rate = state.rate;
+  speechSynthesis.speak(u);
+}
+function setRate(r){
+  state.rate = r; store.set('rate', r);
+  document.querySelectorAll('[data-rate]').forEach(b => b.classList.toggle('active', parseFloat(b.dataset.rate) === r));
+  toast(r === 0.6 ? '🔊 Slow speed (0.6×)' : '🔊 Normal speed (1×)');
+}
+
+/* ---------- RECORD & COMPARE (SpeechRecognition) ---------- */
+function norm(s){
+  return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]/g, '');
+
+}
+function lev(a, b){
+  const m = a.length, n = b.length;
+  if(!m) return n; if(!n) return m;
+  let prev = Array.from({length: n + 1}, (_, i) => i);
+  for(let i = 1; i <= m; i++){
+    const cur = [i];
+    for(let j = 1; j <= n; j++){
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    prev = cur;
+  }
+  return prev[n];
+}
+function similarity(a, b){
+  if(!a || !b) return 0;
+  return Math.max(0, Math.round(100 * (1 - lev(a, b) / Math.max(a.length, b.length))));
+}
+function recordCompare(btn){
+  const scope = btn.closest('.word-card, .sentence, .dlg-line, .card');
+  const out = scope ? scope.querySelector('.record-out') : null;
+  const target = btn.dataset.record;
+  if(!out) return;
+  out.classList.add('show');
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ out.textContent = '🎤 Sorry, voice recording is not supported in this browser. Try Chrome on desktop or Android.'; return; }
+  let rec;
+  try{ rec = new SR(); }catch(err){ out.textContent = 'Could not start the microphone.'; return; }
+  rec.lang = 'sw-KE'; rec.interimResults = false; rec.maxAlternatives = 1;
+  out.textContent = '🎤 Listening… say “' + target + '”';
+  btn.disabled = true;
+  rec.onresult = function(e){
+    const heard = e.results[0][0].transcript;
+    const score = similarity(norm(heard), norm(target));
+    out.innerHTML = 'You said: <b>' + esc(heard) + '</b><br>Target: <b>' + esc(target) + '</b><br>' +
+      'Match: <b>' + score + '%</b> ' + (score >= 70 ? '🎉 Great pronunciation!' : '💪 Good try – listen to 🔊 and record again.');
+  };
+  rec.onerror = function(e){ out.textContent = 'Could not hear you (' + (e.error || 'error') + '). Allow microphone access and try again.'; };
+  rec.onend = function(){ btn.disabled = false; };
+  try{ rec.start(); }catch(err){ out.textContent = 'Microphone is busy. Please try again.'; btn.disabled = false; }
+}
+
+/* ---------- FAVOURITES / XP / STREAK ---------- */
+function toggleFav(ki){
+  if(state.favs.has(ki)){ state.favs.delete(ki); toast('Removed from favourites'); }
+  else { state.favs.add(ki); toast('Saved to favourites ❤️'); }
+  store.set('favs', [...state.favs]);
+  document.querySelectorAll('[data-fav]').forEach(b => {
+    if(b.dataset.fav === ki){
+      const on = state.favs.has(ki);
+      b.classList.toggle('active', on);
+      b.textContent = on ? '♥' : '♡';
+    }
+  });
+  if(state.view === 'favourites') renderFavourites();
+}
+function addXp(n){ state.xp += n; store.set('xp', state.xp); }
+function touchStreak(){
+  const today = new Date().toISOString().slice(0, 10);
+  const dates = store.get('dates', []);
+  if(dates.indexOf(today) === -1){ dates.push(today); store.set('dates', dates); }
+  const set = new Set(dates);
+  let streak = 0; const d = new Date();
+  while(set.has(d.toISOString().slice(0, 10))){ streak++; d.setDate(d.getDate() - 1); }
+  return streak;
+}
+
+/* ---------- RENDERERS ---------- */
+function favBtn(w){
+  const on = state.favs.has(w.ki);
+  return '<button class="fav-btn ' + (on ? 'active' : '') + '" data-fav="' + w.ki + '" aria-label="Save to favourites">' + (on ? '♥' : '♡') + '</button>';
+}
+function wordCard(w){
+  return '<article class="card word-card">' +
+    '<div class="word-top"><div><h3>' + w.ki + '</h3><div class="ipa">' + w.ipa + ' (approximate)</div></div>' + favBtn(w) + '</div>' +
+    '<div class="phon">' + w.syl + ' · “' + w.ph + '”</div>' +
+    '<table class="tri"><thead><tr><th>Gĩkũyũ</th><th>Kiswahili</th><th>English</th></tr></thead>' +
+    '<tbody><tr><td>' + w.ki + '</td><td>' + w.sw + '</td><td>' + w.en + '</td></tr></tbody></table>' +
+    '<div class="btn-row">' +
+      '<button class="btn small" data-speak="' + w.ki + '">🔊 Listen</button>' +
+      '<button class="btn small ghost" data-record="' + w.ki + '">🎤 Record &amp; Compare</button>' +
+    '</div><div class="record-out"></div></article>';
+}
+function compactRow(w){
+  return '<div class="card" style="padding:12px 14px"><div class="word-top"><div>' +
+    '<h3 style="font-size:1.1rem">' + w.ki + '</h3>' +
+    '<div class="phon" style="margin:4px 0">“' + w.ph + '”</div>' +
+    '<div class="muted">' + w.sw + ' · ' + w.en + '</div></div>' + favBtn(w) + '</div>' +
+    '<div class="btn-row">' +
+      '<button class="btn small" data-speak="' + w.ki + '">🔊 Listen</button>' +
+      '<button class="btn small ghost" data-record="' + w.ki + '">🎤 Compare</button>' +
+    '</div><div class="record-out"></div></div>';
+}
+function renderDashboard(){
+  const streak = touchStreak();
+  const known = state.known.size;
+  const pct = Math.round(known / WORDS.length * 100);
+  const wotd = WORDS[Math.floor(Date.now() / 86400000) % WORDS.length];
+  $('#view-dashboard').innerHTML =
+    '<div class="card hero"><h2>Karibu! 👋</h2>' +
+      '<p class="muted" style="color:rgba(255,255,255,.85)">Welcome to Gĩkũyũ Master. Speak Kikuyu with confidence, one word at a time.</p>' +
+      '<div class="stats">' +
+        '<div class="stat"><div class="num">🔥 ' + streak + '</div><div class="cap">Day streak</div></div>' +
+        '<div class="stat"><div class="num">⚡ ' + state.xp + '</div><div class="cap">Total XP</div></div>' +
+        '<div class="stat"><div class="num">✅ ' + known + '</div><div class="cap">Words known</div></div>' +
+      '</div>' +
+      '<div style="color:rgba(255,255,255,.85);font-size:.85rem">Course progress: ' + pct + '% (' + known + ' of ' + WORDS.length + ' words known)</div>' +
+      '<div class="progress" style="background:rgba(255,255,255,.25)"><div style="width:' + pct + '%"></div></div>' +
+      '<div class="btn-row">' +
+        '<button class="btn gold" data-action="open-level1">' + (state.level1Done ? 'Review' : 'Start') + ' Level 1</button>' +
+        '<button class="btn ghost" data-view="flashcards">🃏 Flashcards</button>' +
+      '</div></div>' +
+    '<h2 style="margin:18px 4px 10px">📅 Word of the Day</h2>' + compactRow(wotd) +
+    '<div class="card"><h2>🚀 Quick actions</h2><div class="btn-row" style="margin-top:4px">' +
+      '<button class="btn small ghost" data-view="dictionary">🔍 Dictionary</button>' +
+      '<button class="btn small ghost" data-view="phrasebook">💬 Phrasebook</button>' +
+      '<button class="btn small ghost" data-view="pronunciation">🗣️ Sounds</button>' +
+      '<button class="btn small ghost" data-action="start-quiz-dash">📝 Level 1 quiz</button>' +
+    '</div></div>' +
+    '<div class="card"><h2>💡 Daily tip</h2><p class="muted">Ten minutes a day beats an hour once a week. Listen with 🔊, then say the word out loud with 🎤 Record &amp; Compare.</p></div>';
+}
+const LEVELS = [
+  {n:1, title:'Greetings & Basics', desc:'Hello, good morning/afternoon/evening, how are you?, your name, thank you, please, yes & no – with full pronunciation, sentences, dialogue, speaking practice and quiz.', soon:false},
+  {n:2, title:'Family & People', desc:'Mother, father, son, daughter, friend, child and elders.', soon:true},
+  {n:3, title:'Numbers, Days & Colours', desc:'Numbers 1–100, days of the week, months, time and colours.', soon:true},
+  {n:4, title:'Food, Home & Market', desc:'Food, home, market, money and shopping – with real Kenyan market dialogues.', soon:true},
+  {n:5, title:'Daily Life & Verbs', desc:'I want, I am going, I like, I don’t understand, where is…?, help me.', soon:true},
+  {n:6, title:'Culture & Proverbs', desc:'Kikuyu proverbs with meanings, songs, respect, church and weddings.', soon:true}
+];
+function renderLearn(){
+  $('#view-learn').innerHTML = '<h2 style="margin:4px">📚 Learn Kikuyu</h2>' +
+    '<p class="muted">Six levels, from your first hello to Kikuyu proverbs. Level 1 is ready now – the rest are coming in the next updates.</p>' +
+    LEVELS.map(l => {
+      if(l.soon){
+        return '<div class="card level-card soon"><div class="level-badge">' + l.n + '</div><div>' +
+          '<h3>' + l.title + '</h3><p class="muted">' + l.desc + '</p><span class="chip">Coming soon</span></div></div>';
+      }
+      return '<div class="card level-card ' + (state.level1Done ? 'done' : '') + '"><div class="level-badge">' + (state.level1Done ? '✓' : l.n) + '</div><div style="flex:1">' +
+        '<h3>Level ' + l.n + ' · ' + l.title + '</h3><p class="muted">' + l.desc + '</p>' +
+        (state.level1Done ? '<span class="chip">✅ Completed</span> ' : '') +
+        '<div class="btn-row"><button class="btn ' + (state.level1Done ? 'ghost' : 'gold') + '" data-action="open-level1">' +
+        (state.level1Done ? 'Review level' : 'Start level') + ' →</button></div></div></div>';
+    }).join('');
+}
+function renderLesson(){
+  $('#view-lesson').innerHTML =
+    '<div class="btn-row" style="margin-top:0"><button class="btn small ghost" data-view="learn">← All levels</button></div>' +
+    '<div class="card hero" style="margin-top:12px"><h2>Level 1 · Greetings &amp; Basics</h2>' +
+      '<p class="muted" style="color:rgba(255,255,255,.85)">' + (state.level1Done ? '✅ Completed – nice work! You can review anything below.' : '15 words · example sentences · dialogue · speaking practice · quiz') + '</p></div>' +
+    '<h2 id="vocabTop" style="margin:18px 4px 10px">1 · Vocabulary</h2>' + LEVEL1.map(wordCard).join('') +
+    '<h2 style="margin:18px 4px 10px">2 · Example sentences</h2><div class="card">' +
+      SENTENCES.map(s => '<div class="sentence"><div class="ki">' + s.ki + '</div>' +
+        '<div class="phon">“' + s.ph + '”</div><div class="sw">' + s.sw + '</div><div class="en">' + s.en + '</div>' +
+        '<div class="btn-row"><button class="btn small" data-speak="' + s.ki + '">🔊 Listen</button>' +
+        '<button class="btn small ghost" data-record="' + s.ki + '">🎤 Record &amp; Compare</button></div>' +
+        '<div class="record-out"></div></div>').join('') + '</div>' +
+    '<h2 style="margin:18px 4px 10px">3 · Dialogue – Meeting your neighbour</h2><div class="card">' +
+      DIALOGUE.map(l => '<div class="dlg-line"><div class="who">' + (l.who === 'A' ? '🧑 A' : '🧕 B') + '</div>' +
+        '<div class="ki">' + l.ki + '</div><div class="phon">“' + l.ph + '”</div>' +
+        '<div class="sw">' + l.sw + '</div><div class="en">' + l.en + '</div>' +
+        '<div class="btn-row"><button class="btn small" data-speak="' + l.ki + '">🔊 Listen</button>' +
+        '<button class="btn small ghost" data-record="' + l.ki + '">🎤 Compare</button></div>' +
+        '<div class="record-out"></div></div>').join('') + '</div>' +
+    '<h2 style="margin:18px 4px 10px">4 · Say it – speaking practice</h2>' +
+    '<div class="card sayit-box"><p class="muted">Choose a word, listen, then record yourself and compare.</p>' +
+      '<select id="sayitSelect" class="search-input" style="margin-bottom:8px">' +
+      LEVEL1.map((w, i) => '<option value="' + i + '">' + w.ki + ' – ' + w.en + '</option>').join('') + '</select>' +
+      '<div id="sayitTarget"></div></div>' +
+    '<h2 style="margin:18px 4px 10px">5 · Quiz</h2><div class="card" id="quizBox"></div>';
+  renderSayIt();
+  renderQuizIntro();
+}
+function renderSayIt(){
+  const w = LEVEL1[state.sayItIndex] || LEVEL1[0];
+  $('#sayitTarget').innerHTML =
+    '<h3 style="font-size:1.4rem">' + w.ki + '</h3>' +
+    '<div class="phon">' + w.syl + ' · “' + w.ph + '”</div>' +
+    '<div class="muted">' + w.sw + ' · ' + w.en + '</div>' +
+    '<div class="btn-row"><button class="btn small" data-speak="' + w.ki + '">🔊 Listen</button>' +
+    '<button class="btn small gold" data-record="' + w.ki + '">🎤 Record &amp; Compare</button></div>' +
+    '<div class="record-out"></div>';
+}
+
+/* ---------- QUIZ ---------- */
+function renderQuizIntro(){
+  $('#quizBox').innerHTML = '<h2>Level 1 Quiz</h2>' +
+    '<p class="muted">8 questions: multiple choice, fill in the blank and listen-and-choose. Score 70% or more to complete the level and earn 50 bonus XP.</p>' +
+    '<div class="btn-row"><button class="btn gold" data-action="quiz-start">📝 Start quiz</button></div>';
+}
+function startQuiz(){
+  state.quiz = {qs: QUIZ.map(q => ({type:q.type, q:q.q, speak:q.speak, answer:q.answer, options:shuffleArr([...q.options])})), i:0, score:0, answered:false};
+  renderQuiz();
+}
+function renderQuiz(){
+  const qz = state.quiz, box = $('#quizBox');
+  if(!box || !qz) return;
+  if(qz.i >= qz.qs.length){ finishQuiz(); return; }
+  const q = qz.qs[qz.i];
+  box.innerHTML =
+    '<div class="muted">Question ' + (qz.i + 1) + ' of ' + qz.qs.length + ' · Score ' + qz.score + '</div>' +
+    '<h2 style="margin:6px 0">' + (q.type === 'listen' ? '🔊 ' : '') + q.q + '</h2>' +
+    (q.type === 'listen' ? '<div class="btn-row" style="margin-top:0"><button class="btn small" data-speak="' + q.speak + '">🔊 Play again</button></div>' : '') +
+    '<div id="quizOpts">' + q.options.map(o => '<button class="quiz-opt" data-action="quiz-answer" data-value="' + o + '">' + o + '</button>').join('') + '</div>' +
+    '<div class="feedback" id="quizFeedback"></div>' +
+    '<div class="btn-row" id="quizNext" style="display:none"><button class="btn" data-action="quiz-next">Next →</button></div>';
+  if(q.type === 'listen') setTimeout(() => speak(q.speak), 300);
+}
+function answerQuiz(btn){
+  const qz = state.quiz;
+  if(!qz || qz.answered) return;
+  qz.answered = true;
+  const q = qz.qs[qz.i];
+  const correct = btn.dataset.value === q.answer;
+  document.querySelectorAll('#quizOpts .quiz-opt').forEach(b => {
+    b.disabled = true;
+    if(b.dataset.value === q.answer) b.classList.add('correct');
+  });
+  if(correct){ qz.score++; addXp(10); } else { btn.classList.add('wrong'); }
+  const fb = $('#quizFeedback');
+  fb.className = 'feedback ' + (correct ? 'good' : 'bad');
+  fb.textContent = correct ? '✅ Correct! +10 XP' : '❌ Not quite. The correct answer is “' + q.answer + '”.';
+  const next = $('#quizNext');
+  next.style.display = 'flex';
+  next.querySelector('.btn').textContent = qz.i === qz.qs.length - 1 ? 'See results →' : 'Next →';
+}
+function nextQuiz(){ state.quiz.i++; state.quiz.answered = false; renderQuiz(); }
+function finishQuiz(){
+  const qz = state.quiz;
+  const pct = Math.round(qz.score / qz.qs.length * 100);
+  const passed = pct >= 70;
+  if(passed && !state.level1Done){ state.level1Done = true; store.set('level1Done', true); addXp(50); }
+  $('#quizBox').innerHTML =
+    '<h2>' + (passed ? '🎉 Level complete!' : '💪 Keep practising') + '</h2>' +
+    '<p style="font-size:1.1rem">You scored <b>' + qz.score + ' / ' + qz.qs.length + '</b> (' + pct + '%).</p>' +
+    '<p class="muted">' + (passed ? 'Level 1 is complete and 50 bonus XP were added. Asante sana! 🎉' : 'You need 70% to complete the level. Review the vocabulary above and try again – you can do it!') + '</p>' +
+    '<div class="btn-row"><button class="btn gold" data-action="quiz-start">🔄 Try again</button>' +
+    '<button class="btn ghost" data-action="review-vocab">📚 Review vocabulary</button></div>';
+}
+
+/* ---------- FLASHCARDS ---------- */
+function startDeck(shuffle){
+  state.deck = WORDS.map((w, i) => i);
+  if(shuffle) shuffleArr(state.deck);
+  state.deckIndex = 0; state.flipped = false;
+}
+function renderFlashcards(){
+  if(!state.deck.length) startDeck(false);
+  const box = $('#view-flashcards');
+  if(state.deckIndex >= state.deck.length){
+    box.innerHTML = '<div class="card"><h2>🎉 Deck finished!</h2>' +
+      '<p class="muted">You reviewed ' + state.deck.length + ' cards. Known words so far: ' + state.known.size + ' / ' + WORDS.length + '.</p>' +
+      '<div class="btn-row"><button class="btn gold" data-action="deck-restart">🔄 Restart deck</button>' +
+      '<button class="btn ghost" data-action="deck-shuffle">🔀 Shuffle &amp; restart</button></div></div>';
+    return;
+  }
+  const w = WORDS[state.deck[state.deckIndex]];
+  box.innerHTML =
+    '<h2 style="margin:4px">🃏 Flashcards</h2>' +
+    '<p class="muted">Card ' + (state.deckIndex + 1) + ' of ' + state.deck.length + ' · Known: ' + state.known.size + ' / ' + WORDS.length + ' · Tap the card to flip.</p>' +
+    '<div class="flashcard" data-action="flip"><div class="flashcard-inner">' +
+      '<div class="flash-face flash-front"><div class="flash-word">' + w.ki + '</div>' +
+        '<div class="phon">“' + w.ph + '”</div>' +
+        '<button class="btn small" data-speak="' + w.ki + '">🔊 Listen</button></div>' +
+      '<div class="flash-face flash-back"><div class="flash-word" style="font-size:1.4rem">' + w.sw + '</div>' +
+        '<div style="font-size:1.1rem"><b>' + w.en + '</b></div>' +
+        '<div class="muted">' + w.syl + ' · ' + w.ipa + '</div></div>' +
+    '</div></div>' +
+    '<div class="btn-row"><button class="btn ghost" data-action="mark-learning">📖 Still learning</button>' +
+    '<button class="btn" data-action="mark-known">✅ Known</button>' +
+    '<button class="btn ghost" data-action="deck-shuffle">🔀 Shuffle</button></div>';
+}
+function markCard(known){
+  const w = WORDS[state.deck[state.deckIndex]];
+  if(known){ state.known.add(w.ki); store.set('known', [...state.known]); }
+  state.deckIndex++; state.flipped = false;
+  renderFlashcards();
+}
+
+/* ---------- DICTIONARY / PHRASEBOOK / PRONUNCIATION / FAVOURITES ---------- */
+function renderDictionary(){
+  $('#view-dictionary').innerHTML =
+    '<h2 style="margin:4px">🔍 Dictionary</h2>' +
+    '<p class="muted">Search in Kikuyu, Swahili or English – ' + WORDS.length + ' words and phrases.</p>' +
+    '<input id="dictSearch" class="search-input" type="search" placeholder="e.g. thengio, asante, thank…" autocomplete="off">' +
+    '<div id="dictResults"></div>';
+  renderDictResults('');
+}
+function renderDictResults(q){
+  const query = (q || '').trim().toLowerCase();
+  const res = WORDS.filter(w => !query ||
+    w.ki.toLowerCase().indexOf(query) !== -1 ||
+    w.sw.toLowerCase().indexOf(query) !== -1 ||
+    w.en.toLowerCase().indexOf(query) !== -1);
+  $('#dictResults').innerHTML = res.length
+    ? '<p class="muted">' + res.length + ' result' + (res.length === 1 ? '' : 's') + '</p>' + res.map(wordCard).join('')
+    : '<div class="card"><p class="muted">No matches for “' + esc(q) + '”. Try another spelling, e.g. “asante” or “thank you”.</p></div>';
+}
+function renderPhrasebook(){
+  const groups = ['greetings', 'phrases', 'numbers', 'family'];
+  $('#view-phrasebook').innerHTML =
+    '<h2 style="margin:4px">💬 Phrasebook</h2>' +
+    '<p class="muted">' + WORDS.length + ' everyday words and phrases with audio and pronunciation. The full 100-phrase edition arrives with the next levels.</p>' +
+    groups.map(g => '<h3 style="margin:18px 4px 8px">' + GROUP_TITLES[g] + '</h3>' +
+      WORDS.filter(w => w.group === g).map(compactRow).join('')).join('');
+}
+function renderPronunciation(){
+  $('#view-pronunciation').innerHTML =
+    '<h2 style="margin:4px">🗣️ Pronunciation Guide</h2>' +
+    '<p class="muted">Kikuyu is written the way it sounds. Once you know the letters, you can read any word aloud.</p>' +
+    '<div class="card"><h3>🔤 The alphabet</h3><p>' +
+      ALPHABET.map(a => '<span class="chip">' + a + '</span>').join('') + '</p>' +
+      '<p class="muted">“p” also appears, but only in loanwords and special expressions.</p></div>' +
+    '<div class="card"><h3>Vowels – the 7 sounds</h3>' +
+      VOWELS.map(v => '<div class="sound-row"><div class="sym">' + v.sym + '</div>' +
+        '<div class="desc">' + v.hint + '<br><span class="muted">e.g. <b>' + v.ex + '</b> = “' + v.exPh + '”</span></div>' +
+        '<button class="btn small ghost" data-speak="' + v.ex + '" style="margin-left:auto">🔊</button></div>').join('') + '</div>' +
+    '<div class="card"><h3>Consonants – watch these!</h3>' +
+      CONSONANTS.map(c => '<div class="sound-row"><div class="sym">' + c.sym + '</div>' +
+        '<div class="desc">' + c.hint + '<br><span class="muted">e.g. <b>' + c.ex + '</b> = “' + c.exPh + '”</span></div>' +
+        '<button class="btn small ghost" data-speak="' + c.ex + '" style="margin-left:auto">🔊</button></div>').join('') + '</div>' +
+    '<div class="card"><h3>🎤 Test your ear</h3>' +
+      '<p class="muted">Use any 🔊 button above, then find the word in the <button class="btn small ghost" data-view="dictionary" style="display:inline-flex">Dictionary</button> and try 🎤 Record &amp; Compare.</p>' +
+      '<p class="muted">Tip: Kikuyu vowels are pure – never turn them into English diphthongs. “wega” is “weh-gah”, not “way-guh”.</p></div>';
+}
+function renderFavourites(){
+  const favs = WORDS.filter(w => state.favs.has(w.ki));
+  $('#view-favourites').innerHTML =
+    '<h2 style="margin:4px">❤️ My Favourites</h2>' +
+    '<p class="muted">' + favs.length + ' saved word' + (favs.length === 1 ? '' : 's') + '. Tap ♡ on any word to save it here.</p>' +
+    (favs.length ? favs.map(wordCard).join('')
+      : '<div class="card"><p class="muted">Nothing saved yet. Explore the <button class="btn small ghost" data-view="dictionary" style="display:inline-flex">Dictionary</button> and tap ♡ on words you want to revise.</p></div>');
+}
+
+/* ---------- NAVIGATION & EVENTS ---------- */
+function showView(name){
+  state.view = name;
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  const el = document.getElementById('view-' + name);
+  if(el) el.classList.add('active');
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.view === name));
+  const renderers = {
+    dashboard: renderDashboard, learn: renderLearn, flashcards: renderFlashcards,
+    dictionary: renderDictionary, phrasebook: renderPhrasebook,
+    pronunciation: renderPronunciation, favourites: renderFavourites, lesson: renderLesson
+  };
+  if(renderers[name]) renderers[name]();
+  window.scrollTo(0, 0);
+}
+function applyTheme(){
+  document.documentElement.setAttribute('data-theme', state.theme);
+  $('#themeBtn').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+}
+document.addEventListener('click', function(e){
+  const speakBtn = e.target.closest('[data-speak]');
+  if(speakBtn){ speak(speakBtn.dataset.speak); return; }
+  const recBtn = e.target.closest('[data-record]');
+  if(recBtn){ recordCompare(recBtn); return; }
+  const favBtn2 = e.target.closest('[data-fav]');
+  if(favBtn2){ toggleFav(favBtn2.dataset.fav); return; }
+  const rateBtn = e.target.closest('[data-rate]');
+  if(rateBtn){ setRate(parseFloat(rateBtn.dataset.rate)); return; }
+  const viewBtn = e.target.closest('[data-view]');
+  if(viewBtn){ showView(viewBtn.dataset.view); return; }
+  if(e.target.closest('#themeBtn')){
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    store.set('theme', state.theme); applyTheme(); return;
+  }
+  const act = e.target.closest('[data-action]');
+  if(!act) return;
+  switch(act.dataset.action){
+    case 'open-level1': showView('lesson'); break;
+    case 'flip': state.flipped = !state.flipped; act.classList.toggle('flipped', state.flipped); break;
+    case 'mark-known': markCard(true); break;
+    case 'mark-learning': markCard(false); break;
+    case 'deck-restart': startDeck(false); renderFlashcards(); break;
+    case 'deck-shuffle': startDeck(true); renderFlashcards(); toast('🔀 Deck shuffled'); break;
+    case 'quiz-start': startQuiz(); break;
+    case 'quiz-answer': answerQuiz(act); break;
+    case 'quiz-next': nextQuiz(); break;
+    case 'review-vocab': { const el = document.getElementById('vocabTop'); if(el) el.scrollIntoView({behavior:'smooth'}); break; }
+    case 'start-quiz-dash': showView('lesson'); startQuiz(); break;
+  }
+});
+document.addEventListener('input', function(e){
+  if(e.target.id === 'dictSearch') renderDictResults(e.target.value);
+});
+document.addEventListener('change', function(e){
+  if(e.target.id === 'sayitSelect'){ state.sayItIndex = parseInt(e.target.value, 10) || 0; renderSayIt(); }
+});
+
+/* ---------- INIT ---------- */
+applyTheme();
+document.querySelectorAll('[data-rate]').forEach(b => b.classList.toggle('active', parseFloat(b.dataset.rate) === state.rate));
+touchStreak();
+renderDashboard();
+</script>
+</body>
+</html>
